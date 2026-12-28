@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<title>Network map: visitors reach homeserver through the gateway and a tunnel, own devices use Tailscale, and homeserver and homeserver2 share the home network</title>
+<rect width="1200" height="720" fill="#0d1117"/>
+<defs><marker id="ink2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9198a1"/></marker><marker id="gate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3fb950"/></marker><marker id="homeserver" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4493f8"/></marker><marker id="hs2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f0883e"/></marker></defs>
+<rect x="40" y="40" width="230" height="84" rx="12" fill="#0d1117" stroke="#3d444d" stroke-width="1.5"/>
+<text x="155.0" y="76.0" font-size="17" fill="#f0f6fc" text-anchor="middle" font-weight="600">Visitors</text>
+<text x="155.0" y="100.0" font-size="13" fill="#9198a1" text-anchor="middle" font-weight="400">any browser, anywhere</text>
+<rect x="410" y="28" width="380" height="108" rx="12" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
+<text x="600.0" y="62.0" font-size="18" fill="#f0f6fc" text-anchor="middle" font-weight="600">Gateway</text>
+<text x="600.0" y="86.0" font-size="13.5" fill="#f0f6fc" text-anchor="middle" font-weight="400">Pangolin  ·  Traefik  ·  Gerbil  ·  Authentik</text>
+<text x="600.0" y="112.0" font-size="13" fill="#9198a1" text-anchor="middle" font-weight="400">small Arm server in Oracle Cloud</text>
+<rect x="930" y="40" width="230" height="84" rx="12" fill="#0d1117" stroke="#3d444d" stroke-width="1.5"/>
+<text x="1045.0" y="76.0" font-size="17" fill="#f0f6fc" text-anchor="middle" font-weight="600">Our own devices</text>
+<text x="1045.0" y="100.0" font-size="13" fill="#9198a1" text-anchor="middle" font-weight="400">phones and laptops, away</text>
+<rect x="20" y="214" width="1160" height="486" rx="12" fill="#151b23" stroke="#3d444d" stroke-width="1.5"/>
+<text x="44.0" y="246.0" font-size="13" fill="#9198a1" text-anchor="start" font-weight="600">HOME NETWORK</text>
+<text x="166.0" y="246.0" font-size="13" fill="#9198a1" text-anchor="start" font-weight="400">192.168.0.0/24, no open ports on the router</text>
+<rect x="44" y="276" width="510" height="404" rx="12" fill="#0d1117" stroke="#4493f8" stroke-width="2"/>
+<text x="66.0" y="310.0" font-size="20" fill="#4493f8" text-anchor="start" font-weight="700">homeserver</text>
+<text x="66.0" y="332.0" font-size="13.5" fill="#f0f6fc" text-anchor="start" font-weight="400">Storage, home apps, public sites, monitoring</text>
+<text x="66.0" y="351.0" font-size="12.5" fill="#9198a1" text-anchor="start" font-weight="400">i3-6006U  ·  12 GB  ·  2 TB + 1 TB hard drives</text>
+<text x="66.0" y="385.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="600">Apps</text>
+<rect x="148" y="368" width="64" height="25" rx="12.5" fill="#212830" stroke="#3d444d"/>
+<text x="179.8" y="385.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="400">Immich</text>
+<rect x="218" y="368" width="82" height="25" rx="12.5" fill="#212830" stroke="#3d444d"/>
+<text x="259.4" y="385.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="400">OpenCloud</text>
+<rect x="307" y="368" width="112" height="25" rx="12.5" fill="#212830" stroke="#3d444d"/>
+<text x="363.3" y="385.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="400">Home Assistant</text>
+<rect x="426" y="368" width="102" height="25" rx="12.5" fill="#212830" stroke="#3d444d"/>
+<text x="477.5" y="385.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="400">Obsidian sync</text>
+<rect x="148" y="400" width="78" height="25" rx="12.5" fill="#212830" stroke="#3d444d"/>
+<text x="186.9" y="417.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="400">Paperless</text>
+<rect x="233" y="400" width="82" height="25" rx="12.5" fill="#212830" stroke="#3d444d"/>
+<text x="273.7" y="417.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="400">Yarn stash</text>
+<text x="66.0" y="459.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="600">Sites</text>
+<rect x="148" y="442" width="96" height="25" rx="12.5" fill="#212830" stroke="#3d444d"/>
+<text x="195.8" y="459.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="400">Crochet shop</text>
+<rect x="251" y="442" width="76" height="25" rx="12.5" fill="#212830" stroke="#3d444d"/>
+<text x="288.8" y="459.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="400">Supabase</text>
+<rect x="334" y="442" width="83" height="25" rx="12.5" fill="#212830" stroke="#3d444d"/>
+<text x="375.5" y="459.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="400">Slipstream</text>
+<text x="66.0" y="501.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="600">Network</text>
+<rect x="148" y="484" width="144" height="25" rx="12.5" fill="#212830" stroke="#3d444d"/>
+<text x="219.8" y="501.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="400">Nginx Proxy Manager</text>
+<rect x="298" y="484" width="49" height="25" rx="12.5" fill="#212830" stroke="#3d444d"/>
+<text x="322.8" y="501.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="400">newt</text>
+<rect x="354" y="484" width="105" height="25" rx="12.5" fill="#212830" stroke="#3d444d"/>
+<text x="406.6" y="501.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="400">AdGuard Home</text>
+<text x="66.0" y="543.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="600">Watching</text>
+<rect x="148" y="526" width="64" height="25" rx="12.5" fill="#212830" stroke="#3d444d"/>
+<text x="180.0" y="543.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="400">Grafana</text>
+<rect x="219" y="526" width="88" height="25" rx="12.5" fill="#212830" stroke="#3d444d"/>
+<text x="263.2" y="543.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="400">Prometheus</text>
+<rect x="314" y="526" width="46" height="25" rx="12.5" fill="#212830" stroke="#3d444d"/>
+<text x="337.6" y="543.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="400">Loki</text>
+<rect x="368" y="526" width="50" height="25" rx="12.5" fill="#212830" stroke="#3d444d"/>
+<text x="392.8" y="543.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="400">Alloy</text>
+<rect x="425" y="526" width="42" height="25" rx="12.5" fill="#212830" stroke="#3d444d"/>
+<text x="445.9" y="543.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="400">ntfy</text>
+<text x="66.0" y="585.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="600">Helpers</text>
+<rect x="148" y="568" width="94" height="25" rx="12.5" fill="#212830" stroke="#3d444d"/>
+<text x="195.0" y="585.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="400">power-guard</text>
+<rect x="249" y="568" width="89" height="25" rx="12.5" fill="#212830" stroke="#3d444d"/>
+<text x="293.4" y="585.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="400">net-failover</text>
+<rect x="345" y="568" width="106" height="25" rx="12.5" fill="#212830" stroke="#3d444d"/>
+<text x="397.8" y="585.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="400">daily summary</text>
+<rect x="148" y="600" width="84" height="25" rx="12.5" fill="#212830" stroke="#3d444d"/>
+<text x="190.2" y="617.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="400">daily news</text>
+<rect x="666" y="276" width="490" height="404" rx="12" fill="#0d1117" stroke="#f0883e" stroke-width="2"/>
+<text x="688.0" y="310.0" font-size="20" fill="#f0883e" text-anchor="start" font-weight="700">homeserver2</text>
+<text x="688.0" y="332.0" font-size="13.5" fill="#f0f6fc" text-anchor="start" font-weight="400">Everything that wants a graphics card</text>
+<text x="688.0" y="351.0" font-size="12.5" fill="#9198a1" text-anchor="start" font-weight="400">i5-12500H  ·  16 GB  ·  RTX 3050  ·  512 GB SSD</text>
+<text x="688.0" y="385.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="600">AI</text>
+<rect x="770" y="368" width="168" height="25" rx="12.5" fill="#212830" stroke="#3d444d"/>
+<text x="853.9" y="385.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="400">Immich machine learning</text>
+<rect x="945" y="368" width="61" height="25" rx="12.5" fill="#212830" stroke="#3d444d"/>
+<text x="975.2" y="385.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="400">Ollama</text>
+<text x="688.0" y="427.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="600">Media</text>
+<rect x="770" y="410" width="65" height="25" rx="12.5" fill="#212830" stroke="#3d444d"/>
+<text x="802.7" y="427.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="400">Jellyfin</text>
+<text x="688.0" y="469.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="600">Games</text>
+<rect x="770" y="452" width="75" height="25" rx="12.5" fill="#212830" stroke="#3d444d"/>
+<text x="807.4" y="469.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="400">Minecraft</text>
+<rect x="852" y="452" width="105" height="25" rx="12.5" fill="#212830" stroke="#3d444d"/>
+<text x="904.2" y="469.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="400">world backups</text>
+<rect x="964" y="452" width="86" height="25" rx="12.5" fill="#212830" stroke="#3d444d"/>
+<text x="1006.8" y="469.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="400">Discord bot</text>
+<text x="688.0" y="511.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="600">Desktop</text>
+<rect x="770" y="494" width="74" height="25" rx="12.5" fill="#212830" stroke="#3d444d"/>
+<text x="806.8" y="511.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="400">Sunshine</text>
+<rect x="851" y="494" width="46" height="25" rx="12.5" fill="#212830" stroke="#3d444d"/>
+<text x="873.7" y="511.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="400">Xfce</text>
+<text x="688.0" y="553.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="600">Watching</text>
+<rect x="770" y="536" width="74" height="25" rx="12.5" fill="#212830" stroke="#3d444d"/>
+<text x="806.8" y="553.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="400">exporters</text>
+<rect x="851" y="536" width="96" height="25" rx="12.5" fill="#212830" stroke="#3d444d"/>
+<text x="898.4" y="553.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="400">GPU exporter</text>
+<rect x="953" y="536" width="50" height="25" rx="12.5" fill="#212830" stroke="#3d444d"/>
+<text x="978.4" y="553.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="400">Alloy</text>
+<text x="688.0" y="595.0" font-size="12" fill="#9198a1" text-anchor="start" font-weight="600">Helpers</text>
+<rect x="770" y="578" width="94" height="25" rx="12.5" fill="#212830" stroke="#3d444d"/>
+<text x="817.0" y="595.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="400">power-guard</text>
+<rect x="871" y="578" width="89" height="25" rx="12.5" fill="#212830" stroke="#3d444d"/>
+<text x="915.4" y="595.0" font-size="12.5" fill="#f0f6fc" text-anchor="middle" font-weight="400">net-failover</text>
+<path d="M272 82 L406 82" fill="none" stroke="#9198a1" stroke-width="2" marker-end="url(#ink2)"/>
+<text x="339.0" y="72.0" font-size="12.5" fill="#9198a1" text-anchor="middle" font-weight="400">HTTPS</text>
+<path d="M500 272 L500 140" fill="none" stroke="#3fb950" stroke-width="2" marker-end="url(#gate)"/>
+<text x="514.0" y="178.0" font-size="13" fill="#3fb950" text-anchor="start" font-weight="600">WireGuard tunnel</text>
+<text x="514.0" y="197.0" font-size="12.5" fill="#9198a1" text-anchor="start" font-weight="400">homeserver dials out, visitors come back through it</text>
+<path d="M1045 126 L1045 272" fill="none" stroke="#9198a1" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ink2)"/>
+<text x="1033.0" y="178.0" font-size="13" fill="#9198a1" text-anchor="end" font-weight="600">Tailscale</text>
+<text x="1033.0" y="197.0" font-size="12.5" fill="#9198a1" text-anchor="end" font-weight="400">straight to either server</text>
+<path d="M558 440 L662 440" fill="none" stroke="#9198a1" stroke-width="2" marker-end="url(#ink2)" marker-start="url(#ink2)"/>
+<text x="610.0" y="428.0" font-size="12.5" fill="#9198a1" text-anchor="middle" font-weight="600">LAN</text>
+<text x="610.0" y="460.0" font-size="11.5" fill="#9198a1" text-anchor="middle" font-weight="400">photos, films</text>
+<text x="610.0" y="476.0" font-size="11.5" fill="#9198a1" text-anchor="middle" font-weight="400">logs, alerts</text>
+</svg>

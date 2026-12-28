@@ -1,0 +1,48 @@
+x-tagger: &tagger
+  image: ghcr.io/tedornitier/immich-pet-tagger:cpu
+  restart: unless-stopped
+  networks:
+    - immich_default
+
+x-env: &env
+  IMMICH_URL: http://immich_server:2283
+  IMMICH_EXTERNAL_URL: http://HOMESERVER_TAILSCALE_IP:2283
+  TAG_NAME: immich-pet-tagger
+  POLL_INTERVAL: "3600"
+  GPU_WORKERS: "1"
+  YOLO_INPUT_SIZE: "640"
+  THRESHOLD: "0.8"
+  THRESHOLD_FALLBACK: "0.85"
+  YOLO_CONF: "0.2"
+
+services:
+  pet-tagger-user1:
+    <<: *tagger
+    container_name: immich-pet-tagger-user1
+    ports:
+      - "HOMESERVER_TAILSCALE_IP:2287:8000"
+    environment:
+      <<: *env
+      IMMICH_API_KEY: ${IMMICH_API_KEY_USER1}
+    volumes:
+      - ./data-user1:/data
+      - model_cache:/root/.cache
+
+  pet-tagger-user2:
+    <<: *tagger
+    container_name: immich-pet-tagger-user2
+    ports:
+      - "HOMESERVER_TAILSCALE_IP:2288:8000"
+    environment:
+      <<: *env
+      IMMICH_API_KEY: ${IMMICH_API_KEY_USER2}
+    volumes:
+      - ./data-user2:/data
+      - model_cache:/root/.cache
+
+volumes:
+  model_cache:
+
+networks:
+  immich_default:
+    external: true

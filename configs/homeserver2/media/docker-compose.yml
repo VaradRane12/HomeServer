@@ -1,0 +1,36 @@
+# Jellyfin plays the film library, which is on homeserver in ~/media-library
+# (shared by homeserver's ~/docker/media-share).
+name: media
+
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    user: "1000:1000"
+    environment:
+      TZ: Asia/Kolkata
+    ports:
+      - "0.0.0.0:8096:8096"
+    volumes:
+      - ./config/jellyfin:/config
+      - ./cache/jellyfin:/cache
+      - library:/data/media:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu, video, compute, utility]
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+volumes:
+  library:
+    driver: local
+    driver_opts:
+      type: cifs
+      device: "//192.168.0.107/media"
+      o: "addr=192.168.0.107,port=1445,vers=3.1.1,username=media,password=${SHARE_PASSWORD:?},uid=1000,gid=1000,file_mode=0644,dir_mode=0755,soft"

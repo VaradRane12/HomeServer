@@ -1,0 +1,33 @@
+name: immich_remote_ml
+
+services:
+  immich-machine-learning:
+    container_name: immich_machine_learning
+    image: ghcr.io/immich-app/immich-machine-learning:v3-cuda
+
+    volumes:
+      - model-cache:/cache
+
+    restart: always
+    environment:
+      # unload face/photo models after 5 idle min so Ollama gets the VRAM back;
+      # the preloaded search model below never unloads
+      - MACHINE_LEARNING_MODEL_TTL=300
+      # 0 = never restart the whole server when idle (that would drop the preloaded model)
+      - MACHINE_LEARNING_MODEL_TTL_POLL_S=0
+      - MACHINE_LEARNING_PRELOAD__CLIP__TEXTUAL=ViT-B-16-SigLIP2__webli
+
+    ports:
+      - "3003:3003"
+
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities:
+                - gpu
+
+volumes:
+  model-cache:

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<title>Home Server: homeserver, homeserver2 and the gateway</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#1b2735"/></linearGradient></defs>
+<rect width="1200" height="300" rx="16" fill="url(#g)"/>
+<path d="M40 0V300" stroke="#ffffff" stroke-opacity=".025"/>
+<path d="M80 0V300" stroke="#ffffff" stroke-opacity=".025"/>
+<path d="M120 0V300" stroke="#ffffff" stroke-opacity=".025"/>
+<path d="M160 0V300" stroke="#ffffff" stroke-opacity=".025"/>
+<path d="M200 0V300" stroke="#ffffff" stroke-opacity=".025"/>
+<path d="M240 0V300" stroke="#ffffff" stroke-opacity=".025"/>
+<path d="M280 0V300" stroke="#ffffff" stroke-opacity=".025"/>
+<path d="M320 0V300" stroke="#ffffff" stroke-opacity=".025"/>
+<path d="M360 0V300" stroke="#ffffff" stroke-opacity=".025"/>
+<path d="M400 0V300" stroke="#ffffff" stroke-opacity=".025"/>
+<path d="M440 0V300" stroke="#ffffff" stroke-opacity=".025"/>
+<path d="M480 0V300" stroke="#ffffff" stroke-opacity=".025"/>
+<path d="M520 0V300" stroke="#ffffff" stroke-opacity=".025"/>
+<path d="M560 0V300" stroke="#ffffff" stroke-opacity=".025"/>
+<path d="M600 0V300" stroke="#ffffff" stroke-opacity=".025"/>
+<path d="M640 0V300" stroke="#ffffff" stroke-opacity=".025"/>
+<path d="M680 0V300" stroke="#ffffff" stroke-opacity=".025"/>
+<path d="M720 0V300" stroke="#ffffff" stroke-opacity=".025"/>
+<path d="M760 0V300" stroke="#ffffff" stroke-opacity=".025"/>
+<path d="M800 0V300" stroke="#ffffff" stroke-opacity=".025"/>
+<path d="M840 0V300" stroke="#ffffff" stroke-opacity=".025"/>
+<path d="M880 0V300" stroke="#ffffff" stroke-opacity=".025"/>
+<path d="M920 0V300" stroke="#ffffff" stroke-opacity=".025"/>
+<path d="M960 0V300" stroke="#ffffff" stroke-opacity=".025"/>
+<path d="M1000 0V300" stroke="#ffffff" stroke-opacity=".025"/>
+<path d="M1040 0V300" stroke="#ffffff" stroke-opacity=".025"/>
+<path d="M1080 0V300" stroke="#ffffff" stroke-opacity=".025"/>
+<path d="M1120 0V300" stroke="#ffffff" stroke-opacity=".025"/>
+<path d="M1160 0V300" stroke="#ffffff" stroke-opacity=".025"/>
+<path d="M0 20H1200" stroke="#ffffff" stroke-opacity=".025"/>
+<path d="M0 60H1200" stroke="#ffffff" stroke-opacity=".025"/>
+<path d="M0 100H1200" stroke="#ffffff" stroke-opacity=".025"/>
+<path d="M0 140H1200" stroke="#ffffff" stroke-opacity=".025"/>
+<path d="M0 180H1200" stroke="#ffffff" stroke-opacity=".025"/>
+<path d="M0 220H1200" stroke="#ffffff" stroke-opacity=".025"/>
+<path d="M0 260H1200" stroke="#ffffff" stroke-opacity=".025"/>
+<text x="64.0" y="132.0" font-size="58" fill="#f0f6fc" text-anchor="start" font-weight="700">Home Server</text>
+<text x="66.0" y="174.0" font-size="20" fill="#9198a1" text-anchor="start" font-weight="400">Two laptops and one small cloud server, running a</text>
+<text x="66.0" y="201.0" font-size="20" fill="#9198a1" text-anchor="start" font-weight="400">household&#x27;s photos, files, films, sites and games.</text>
+<circle cx="71" cy="237" r="5" fill="#4493f8"/>
+<text x="83.0" y="242.0" font-size="15" fill="#f0f6fc" text-anchor="start" font-weight="400">homeserver</text>
+<circle cx="198.55" cy="237" r="5" fill="#f0883e"/>
+<text x="210.6" y="242.0" font-size="15" fill="#f0f6fc" text-anchor="start" font-weight="400">homeserver2</text>
+<circle cx="334.35" cy="237" r="5" fill="#3fb950"/>
+<text x="346.4" y="242.0" font-size="15" fill="#f0f6fc" text-anchor="start" font-weight="400">gateway</text>
+<path d="M832 196V120Q832 104 848 104H898" fill="none" stroke="#3fb950" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M924 218H976" stroke="#9198a1" stroke-width="2" stroke-dasharray="3 5"/>
+<rect x="750" y="162" width="150" height="96" rx="8" fill="#0d1117" stroke="#4493f8" stroke-width="2.5"/>
+<path d="M734 266H916L906 276H744Z" fill="#4493f8" fill-opacity=".85"/>
+<rect x="766" y="214" width="10" height="30" rx="2" fill="#4493f8" fill-opacity="0.45"/>
+<rect x="783" y="200" width="10" height="44" rx="2" fill="#4493f8" fill-opacity="0.53"/>
+<rect x="800" y="218" width="10" height="26" rx="2" fill="#4493f8" fill-opacity="0.61"/>
+<rect x="817" y="186" width="10" height="58" rx="2" fill="#4493f8" fill-opacity="0.69"/>
+<rect x="834" y="206" width="10" height="38" rx="2" fill="#4493f8" fill-opacity="0.77"/>
+<rect x="851" y="194" width="10" height="50" rx="2" fill="#4493f8" fill-opacity="0.85"/>
+<rect x="868" y="210" width="10" height="34" rx="2" fill="#4493f8" fill-opacity="0.45"/>
+<rect x="992" y="162" width="150" height="96" rx="8" fill="#0d1117" stroke="#f0883e" stroke-width="2.5"/>
+<path d="M976 266H1158L1148 276H986Z" fill="#f0883e" fill-opacity=".85"/>
+<rect x="1008" y="234" width="10" height="10" rx="2" fill="#f0883e" fill-opacity="0.45"/>
+<rect x="1025" y="230" width="10" height="14" rx="2" fill="#f0883e" fill-opacity="0.53"/>
+<rect x="1042" y="182" width="10" height="62" rx="2" fill="#f0883e" fill-opacity="0.61"/>
+<rect x="1059" y="232" width="10" height="12" rx="2" fill="#f0883e" fill-opacity="0.69"/>
+<rect x="1076" y="224" width="10" height="20" rx="2" fill="#f0883e" fill-opacity="0.77"/>
+<rect x="1093" y="235" width="10" height="9" rx="2" fill="#f0883e" fill-opacity="0.85"/>
+<rect x="1110" y="229" width="10" height="15" rx="2" fill="#f0883e" fill-opacity="0.45"/>
+<path d="M918 118a22 22 0 0 1 4-43a32 32 0 0 1 60-6a25 25 0 0 1 12 49z" fill="#0d1117" stroke="#3fb950" stroke-width="2.5"/>
+<circle cx="945" cy="97" r="4" fill="#3fb950"/><circle cx="960" cy="97" r="4" fill="#3fb950" fill-opacity=".6"/><circle cx="975" cy="97" r="4" fill="#3fb950" fill-opacity=".35"/>
+</svg>

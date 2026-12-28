@@ -1,0 +1,37 @@
+# Live logs from the pack: Loki stores them, Grafana shows them.
+# Runs on the home server (~/docker/terrainsense-logs). The Pi pushes its
+# journald over Tailscale with Alloy (see alloy.config / install_pi.sh).
+#   Grafana: http://HOMESERVER_TAILSCALE_IP:3010  (admin password in .env)
+#   Loki push: http://HOMESERVER_TAILSCALE_IP:3100/loki/api/v1/push
+services:
+  loki:
+    image: grafana/loki:3.5.0
+    command: -config.file=/etc/loki/loki.yaml
+    volumes:
+      - ./loki.yaml:/etc/loki/loki.yaml:ro
+      - loki-data:/loki
+    ports:
+      # shortcut: Loki has no auth, so it's open to the home LAN as well as the tailnet; bind to the Tailscale IP if the LAN isn't trusted
+      - "3100:3100"
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:12.0.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?set it in .env}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_DASHBOARDS_MIN_REFRESH_INTERVAL: 2s   # the camera panel (default minimum is 5s)
+    volumes:
+      - ./grafana-datasources.yaml:/etc/grafana/provisioning/datasources/loki.yaml:ro
+      - ./grafana-dashboards.yaml:/etc/grafana/provisioning/dashboards/terrainsense.yaml:ro
+      - ./dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    ports:
+      - "3010:3000"
+    depends_on:
+      - loki
+    restart: unless-stopped
+
+volumes:
+  loki-data:
+  grafana-data:

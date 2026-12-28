@@ -1,0 +1,6 @@
+private/
+.env
+*.env
+!configs/homeserver/paperless/docker-compose.env
+__pycache__/
+.DS_Store

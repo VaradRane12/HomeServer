@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" width="860" height="320" role="img" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<title>Bar chart of program crashes per day on homeserver</title>
+<rect width="860" height="320" fill="#ffffff"/>
+<text x="40.0" y="26.0" font-size="16" fill="#191919" text-anchor="start" font-weight="600">Program crashes on homeserver, per day</text>
+<text x="40.0" y="46.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">Segfaults and general protection faults in the kernel log since the 13 November reboot</text>
+<line x1="40" x2="844" y1="280.0" y2="280.0" stroke="#e4e4e4"/>
+<text x="32.0" y="284.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">0</text>
+<line x1="40" x2="844" y1="225.5" y2="225.5" stroke="#e4e4e4"/>
+<text x="32.0" y="229.5" font-size="11" fill="#666666" text-anchor="end" font-weight="400">20</text>
+<line x1="40" x2="844" y1="171.0" y2="171.0" stroke="#e4e4e4"/>
+<text x="32.0" y="175.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">40</text>
+<line x1="40" x2="844" y1="116.5" y2="116.5" stroke="#e4e4e4"/>
+<text x="32.0" y="120.5" font-size="11" fill="#666666" text-anchor="end" font-weight="400">60</text>
+<line x1="40" x2="844" y1="62.0" y2="62.0" stroke="#e4e4e4"/>
+<text x="32.0" y="66.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">80</text>
+<path d="M41.0 280.0V278.6q0 -4.0 4.0 -4.0H52.5q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<text x="48.7" y="304.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">13 Nov</text>
+<path d="M58.5 280.0V194.1q0 -4.0 4.0 -4.0H70.0q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<path d="M76.0 280.0V87.8q0 -4.0 4.0 -4.0H87.4q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<text x="83.7" y="77.8" font-size="12" fill="#191919" text-anchor="middle" font-weight="600">72</text>
+<path d="M93.4 280.0V232.2q0 -4.0 4.0 -4.0H104.9q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<path d="M110.9 280.0V224.1q0 -4.0 4.0 -4.0H122.4q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<path d="M128.4 280.0V248.6q0 -4.0 4.0 -4.0H139.9q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<path d="M145.9 280.0V232.2q0 -4.0 4.0 -4.0H157.3q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<path d="M163.3 280.0V232.2q0 -4.0 4.0 -4.0H174.8q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<text x="171.1" y="304.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">20 Nov</text>
+<path d="M180.8 280.0V254.0q0 -4.0 4.0 -4.0H192.3q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<path d="M198.3 280.0V218.6q0 -4.0 4.0 -4.0H209.8q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<path d="M215.8 280.0V240.4q0 -4.0 4.0 -4.0H227.3q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<path d="M233.3 280.0V267.6q0 -4.0 4.0 -4.0H244.7q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<path d="M250.7 280.0V270.4q0 -4.0 4.0 -4.0H262.2q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<path d="M268.2 280.0V267.6q0 -4.0 4.0 -4.0H279.7q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<path d="M285.7 280.0V264.9q0 -4.0 4.0 -4.0H297.2q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<text x="293.4" y="304.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">27 Nov</text>
+<path d="M303.2 280.0V262.2q0 -4.0 4.0 -4.0H314.7q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<path d="M320.7 280.0V270.4q0 -4.0 4.0 -4.0H332.1q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<path d="M338.1 280.0V262.2q0 -4.0 4.0 -4.0H349.6q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<path d="M355.6 280.0V256.8q0 -4.0 4.0 -4.0H367.1q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<path d="M373.1 280.0V262.2q0 -4.0 4.0 -4.0H384.6q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<path d="M390.6 280.0V267.6q0 -4.0 4.0 -4.0H402.0q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<path d="M408.0 280.0V245.8q0 -4.0 4.0 -4.0H419.5q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<text x="415.8" y="304.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">04 Dec</text>
+<path d="M425.5 280.0V240.4q0 -4.0 4.0 -4.0H437.0q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<path d="M443.0 280.0V275.8q0 -4.0 4.0 -4.0H454.5q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<path d="M460.5 280.0V273.1q0 -4.0 4.0 -4.0H472.0q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<path d="M495.4 280.0V264.9q0 -4.0 4.0 -4.0H506.9q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<path d="M512.9 280.0V251.3q0 -4.0 4.0 -4.0H524.4q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<path d="M530.4 280.0V248.6q0 -4.0 4.0 -4.0H541.9q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<text x="538.1" y="304.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">11 Dec</text>
+<path d="M547.9 280.0V275.8q0 -4.0 4.0 -4.0H559.3q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<path d="M565.3 280.0V264.9q0 -4.0 4.0 -4.0H576.8q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<path d="M582.8 280.0V264.9q0 -4.0 4.0 -4.0H594.3q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<path d="M600.3 280.0V275.8q0 -4.0 4.0 -4.0H611.8q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<path d="M617.8 280.0V270.4q0 -4.0 4.0 -4.0H629.3q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<path d="M635.3 280.0V278.6q0 -4.0 4.0 -4.0H646.7q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<path d="M652.7 280.0V251.3q0 -4.0 4.0 -4.0H664.2q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<text x="660.5" y="304.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">18 Dec</text>
+<path d="M670.2 280.0V270.4q0 -4.0 4.0 -4.0H681.7q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<path d="M687.7 280.0V278.6q0 -4.0 4.0 -4.0H699.2q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<path d="M740.1 280.0V270.4q0 -4.0 4.0 -4.0H751.6q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<path d="M757.6 280.0V275.8q0 -4.0 4.0 -4.0H769.1q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<path d="M775.1 280.0V254.0q0 -4.0 4.0 -4.0H786.6q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<text x="782.8" y="304.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">25 Dec</text>
+<path d="M792.6 280.0V267.6q0 -4.0 4.0 -4.0H804.0q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+<path d="M810.0 280.0V280.0q0 -2.7 2.7 -2.7H822.8q2.7 0 2.7 2.7V280.0Z" fill="#257de0"/>
+<path d="M827.5 280.0V278.6q0 -4.0 4.0 -4.0H839.0q4.0 0 4.0 4.0V280.0Z" fill="#257de0"/>
+</svg>

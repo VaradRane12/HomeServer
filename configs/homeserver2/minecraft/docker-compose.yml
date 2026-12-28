@@ -1,0 +1,75 @@
+# Integrated Boogaloo (NeoForge 1.21.1, CurseForge) Minecraft server - runs on homeserver2 in ~/stacks/minecraft
+# Cracked / non-premium accounts allowed (ONLINE_MODE false).
+# First start unpacks the pack + installs NeoForge (a few minutes): watch with  docker logs -f minecraft
+services:
+  minecraft:
+    image: itzg/minecraft-server:java21
+    container_name: minecraft
+    environment:
+      EULA: "TRUE"
+      # Pack 1.2.4 (players use Fjord Launcher with an offline account, imported from CurseForge).
+      # Server pack zip from CurseForge (Files -> 1.2.4 -> Additional Files -> Server Pack) is unpacked on top of /data.
+      # Older worlds: data-1.0.5-backup (TLauncher build), data-1.2.2-backup.
+      # To update: put the new server pack zip in ./modpacks, change GENERIC_PACK (+ NEOFORGE_VERSION from its
+      # variables.txt), move data aside for a fresh world or keep it, docker compose up -d
+      TYPE: NEOFORGE
+      VERSION: "1.21.1"
+      NEOFORGE_VERSION: "21.1.267"        # from the pack's variables.txt
+      GENERIC_PACK: /modpacks/Integrated_Boogaloo-1.2.4_server_pack.zip
+      MEMORY: 6G
+      USE_AIKAR_FLAGS: "true"
+      ONLINE_MODE: "FALSE"               # let non-registered (cracked) players join
+      ENFORCE_SECURE_PROFILE: "FALSE"    # needed for cracked clients to chat
+      MOTD: "Integrated Boogaloo"
+      DIFFICULTY: normal
+      VIEW_DISTANCE: "12"               # chunks players can see
+      SIMULATION_DISTANCE: "8"          # chunks where mobs, crops and machines run (CPU cost)
+      MAX_PLAYERS: "10"
+      ALLOW_FLIGHT: "TRUE"               # jetpacks / superhero suits; otherwise players get kicked for flying
+      ENABLE_RCON: "true"
+      RCON_PASSWORD: ${RCON_PASSWORD}     # in .env, shared with the backup container
+      TZ: Asia/Kolkata
+    ports:
+      - "25565:25565"
+    volumes:
+      - ./data:/data
+      - ./modpacks:/modpacks:ro
+    stop_grace_period: 60s
+    restart: unless-stopped
+
+  # Hourly world backups, only while players are online (pauses when the server is empty,
+  # after one last backup). Saved as .tgz in ./backups, kept 7 days.
+  backups:
+    image: itzg/mc-backup
+    container_name: minecraft-backups
+    depends_on: [minecraft]
+    environment:
+      RCON_HOST: minecraft
+      RCON_PASSWORD: ${RCON_PASSWORD}
+      BACKUP_INTERVAL: 1h
+      INITIAL_DELAY: 5m
+      PAUSE_IF_NO_PLAYERS: "true"
+      PLAYERS_ONLINE_CHECK_INTERVAL: 5m
+      PRUNE_BACKUPS_DAYS: "7"
+      BACKUP_NAME: world
+      TZ: Asia/Kolkata
+    volumes:
+      - ./data:/data:ro
+      - ./backups:/backups
+    restart: unless-stopped
+
+  # Discord status bot: "!panel" posts a self-updating status card with Start/Stop/Restart/Backup buttons.
+  # Token in .env (DISCORD_TOKEN, same bot as the old OceanBlock one on homeserver).
+  discord-bot:
+    build: ./discord-bot
+    image: local/mc-discord-bot
+    container_name: minecraft-discord-bot
+    environment:
+      DISCORD_TOKEN: ${DISCORD_TOKEN}
+      RCON_PASSWORD: ${RCON_PASSWORD}
+      ADMIN_ROLE: "MC Admin"            # this Discord role (or Manage Server permission) can start/stop
+      TZ: Asia/Kolkata
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./discord-bot/state:/state
+    restart: unless-stopped

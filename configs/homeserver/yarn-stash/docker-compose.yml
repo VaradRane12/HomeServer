@@ -1,0 +1,14 @@
+services:
+  yarn-stash:
+    build: .
+    image: local/yarn-stash
+    container_name: yarn-stash
+    ports:
+      - "8096:8080"
+    volumes:
+      - ./data:/data
+    environment:
+      # Ollama on the GPU laptop reads yarn labels from photos
+      - OLLAMA_HOST=http://192.168.0.102:11434
+      - VISION_MODEL=qwen3-vl:2b-instruct
+    restart: unless-stopped

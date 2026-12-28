@@ -1,0 +1,114 @@
+# Exporters for the Grafana dashboard on homeserver (http://192.168.0.107:3010).
+# homeserver's Prometheus scrapes these ports; Alloy pushes logs to homeserver's Loki.
+# Master copy: homeserver:~/docker/monitoring/remote/
+services:
+  node-exporter:
+    image: prom/node-exporter:v1.9.1
+    command:
+      - --path.rootfs=/host
+      # the built-in power collector crashes on Sunshine's virtual gamepad batteries,
+      # so power-guard writes the charger/battery state for the textfile collector
+      - --no-collector.powersupplyclass
+      - --collector.textfile.directory=/textfile
+      - --collector.filesystem.mount-points-exclude=^/(dev|proc|sys|run|snap|var/lib/docker/.+)($$|/)
+    network_mode: host
+    pid: host
+    volumes:
+      - /:/host:ro,rslave
+      - textfile:/textfile:ro
+    restart: unless-stopped
+
+  cadvisor:
+    image: ghcr.io/google/cadvisor:0.54.1
+    command: [--docker_only=true, --housekeeping_interval=30s, --store_container_labels=false, --whitelisted_container_labels=com.docker.compose.project, "--disable_metrics=disk,diskIO,tcp,udp,advtcp,percpu,sched,process,hugetlb,referenced_memory,cpu_topology,resctrl,cpuset,memory_numa,oom_event"]
+    privileged: true
+    devices: [/dev/kmsg]
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+      - /dev/disk/:/dev/disk:ro
+    ports:
+      - "8088:8080"
+    restart: unless-stopped
+
+  smartctl-exporter:
+    image: prometheuscommunity/smartctl-exporter:v0.14.0
+    privileged: true
+    user: root
+    ports:
+      - "9633:9633"
+    restart: unless-stopped
+
+  gpu-exporter:
+    image: utkuozdemir/nvidia_gpu_exporter:1.3.2
+    ports:
+      - "9835:9835"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu, utility]
+    restart: unless-stopped
+
+  alloy:
+    image: grafana/alloy:v1.9.2
+    command: [run, /etc/alloy/config.alloy, --storage.path=/var/lib/alloy]
+    environment:
+      HOST: homeserver2
+      LOKI_URL: http://192.168.0.107:3100/loki/api/v1/push
+    volumes:
+      - ./config.alloy:/etc/alloy/config.alloy:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /var/log/journal:/var/log/journal:ro
+      - /etc/machine-id:/etc/machine-id:ro
+      - alloy-data:/var/lib/alloy
+    restart: unless-stopped
+
+  # Power cuts: alerts on ntfy, sleeps the laptop at 30% battery, wakes every
+  # 15 min to check for power, clean shutdown at 8%. See power-guard/power_guard.py.
+  power-guard:
+    build: ./power-guard
+    image: local/power-guard
+    privileged: true   # needed to set the RTC wake-up alarm
+    environment:
+      HOST: homeserver2
+      SLEEP_AT: "30"
+      SHUTDOWN_AT: "8"
+      WAKE_EVERY_MIN: "15"
+      NTFY_URL: http://192.168.0.107:2211
+      NTFY_TOPIC: ${NTFY_TOPIC}
+      NTFY_TOKEN: ${NTFY_TOKEN}
+      TEXTFILE_DIR: /textfile   # charger/battery metrics for node-exporter
+    volumes:
+      - /run/dbus/system_bus_socket:/run/dbus/system_bus_socket   # asks systemd-logind to sleep / shut down
+      - textfile:/textfile
+    restart: unless-stopped
+
+  # Internet down at home (router still on)? Moves this laptop onto phone-hotspot if
+  # it's turned on, and back when home internet works again. See net-failover/net_failover.py.
+  net-failover:
+    build: ./net-failover
+    image: local/net-failover
+    privileged: true     # lets it talk to NetworkManager over D-Bus (AppArmor blocks it otherwise)
+    network_mode: host   # pings through this laptop's own network
+    environment:
+      HOST: homeserver2
+      ETH: enp44s0
+      WIFI: wlo1
+      HOME_WIFI: "HOME_WIFI"
+      OUTAGE_ALERTS: "no"   # homeserver already reports outages (same router)
+      HOTSPOT: "phone-hotspot"
+      NTFY_URL: ${NTFY_URL}
+      NTFY_TOPIC: ${NTFY_TOPIC}
+      NTFY_TOKEN: ${NTFY_TOKEN}
+    volumes:
+      - /run/dbus/system_bus_socket:/run/dbus/system_bus_socket   # controls NetworkManager
+    restart: unless-stopped
+
+volumes:
+  alloy-data:
+  textfile:

@@ -1,0 +1,23 @@
+# Shares ~/media-library with homeserver2 (Jellyfin). Separate from homeserver's own Samba.
+name: media-share
+services:
+  media-share:
+    build: .
+    container_name: media-share
+    restart: unless-stopped
+    init: true
+    environment:
+      SHARE_PASSWORD: ${SHARE_PASSWORD:?}
+    ports:
+      - "0.0.0.0:1445:445"
+    volumes:
+      - type: bind
+        source: /home/homeserver/media-library
+        target: /media
+        bind: { create_host_path: false }
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 445"]
+      interval: 30s
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
