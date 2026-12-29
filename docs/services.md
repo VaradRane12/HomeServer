@@ -91,7 +91,7 @@ Keeps track of crochet yarn and projects: photos, an album, a printable catalogu
 
 **Port** 3000 · **Folder** `~/yarn_it`, database in `~/supabase`
 
-A public shop with products, checkout and an admin page, built with Next.js. It has its own Git repository.
+A public shop with products, checkout and an admin page, built with Next.js. It has its own Git repository. When home is offline, a [browse-only copy in the cloud](backup-sites.md) takes over.
 
 | Container | What it does |
 |---|---|
@@ -112,6 +112,19 @@ The helper adds up yarn, extras and hours of work, multiplies by a markup, and n
 **Port** 8095 · **Folder** `~/slipstream`
 
 A public Formula 1 data explorer built with React. The container only serves finished files.
+
+### Portfolio
+
+**Port** 8097 · **Folder** `~/portfolio`
+
+A public site with photos and crochet work, online since 28 December 2026.
+
+| Container | What it does |
+|---|---|
+| `portfolio` | nginx, serving finished pages |
+| `portfolio-instagram` | Will copy new Instagram posts to the site every hour, leaving out any with `#nosite` in the caption. **Not working yet: it has no access tokens** |
+
+To turn it on, run `~/portfolio/instagram/token.sh photos` and then the same with `yarn`, and paste each token. Tokens last 60 days. The container is written to renew them after a week, as long as it keeps running.
 
 ## Network and management
 

@@ -1,0 +1,29 @@
+name: yarnit-backup
+
+# Browse-only copy of the shop on the cloud server, used by Pangolin when home is down.
+# Filled by backup.sh on the homeserver. Holds no orders, customers or payment keys.
+services:
+  gateway: # Pangolin's target: http://yarnit-backup:80, health check /standby
+    image: nginx:1-alpine
+    container_name: yarnit-backup
+    ports:
+      - "172.17.0.1:8100:8100" # the catalogue, reachable only from this machine
+    networks:
+      default:
+      newt:
+        aliases: [yarnit_backup] # the health check address set in Pangolin
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./data:/data:ro
+    restart: unless-stopped
+
+  web:
+    image: local/yarnit-backup
+    container_name: yarnit-backup-web
+    env_file: [web.env]
+    restart: unless-stopped
+
+networks:
+  newt: # the portfolio backup's Newt also carries this site
+    name: portfolio_default
+    external: true

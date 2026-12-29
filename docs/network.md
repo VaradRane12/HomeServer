@@ -27,7 +27,7 @@ How devices find the apps, from inside and outside the house, and how the two la
 |---|---|---|
 | Home | `http://192.168.0.107:<port>`, or a `.home` name | Everything |
 | Away, on our own devices | [Tailscale](https://tailscale.com), a private network between devices on one account | Everything, as if at home. The only way to reach Jellyfin and Minecraft from outside |
-| Anyone else | A public address, through the [gateway](gateway.md) | The two sites and the apps published there |
+| Anyone else | A public address, through the [gateway](gateway.md) | The public sites and the apps published there |
 
 The router has no open ports. `newt` on homeserver dials out to the gateway and keeps the line open, and visitors come back along it.
 
@@ -61,6 +61,7 @@ Nginx Proxy Manager then picks the app. Public names are shown under `example.co
 | the shop | homeserver:3000 | Own domain |
 | home assistant | homeserver:8123 | |
 | cloud, collabora | homeserver:9200, homeserver:9980 | |
+| the main domain itself | homeserver:8097 | Portfolio |
 | ntfy | homeserver:2211 | |
 | paperless | homeserver:8002 | Pangolin asks for a login first |
 | grafana | homeserver:3010 | |

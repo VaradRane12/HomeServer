@@ -1,0 +1,26 @@
+name: portfolio
+
+# Backup copy of the site, used by Pangolin when home is down. Filled by backup.sh on the homeserver.
+services:
+  web: # no open port: only newt reaches it, at http://portfolio-backup:80
+    image: nginx:1-alpine
+    container_name: portfolio-backup
+    networks:
+      default:
+        aliases: [backups_ites] # the address set in Pangolin
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+      - ./insta:/usr/share/nginx/insta:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    restart: unless-stopped
+
+  # Starts once newt.sh has saved its ID and secret in .env.
+  newt:
+    image: fosrl/newt:1.13.0
+    container_name: portfolio-newt
+    profiles: [tunnel]
+    environment:
+      PANGOLIN_ENDPOINT: https://pangolin.example.com
+      NEWT_ID: ${NEWT_ID:-}
+      NEWT_SECRET: ${NEWT_SECRET:-}
+    restart: unless-stopped

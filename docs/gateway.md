@@ -1,6 +1,6 @@
 # The gateway: Pangolin and Authentik
 
-The rented server that lets people reach home from outside, and checks who they are where asked to. All of this was read from the running server on 28 December 2026, without changing it. Real addresses are left out: `example.com` stands for the main domain.
+The rented server that lets people reach home from outside, and checks who they are where asked to. All of this was read from the running server on 28 December 2026, without changing it. The backup sites were added on 29 December. Real addresses are left out: `example.com` stands for the main domain.
 
 - [What it does for you](#what-it-does-for-you)
 - [The parts](#the-parts)
@@ -29,6 +29,7 @@ For apps marked as protected, the gateway shows a login page first. **Today only
 | Badger | A Traefik add-on that asks Pangolin whether a visitor may pass | 1.4.1 |
 | Authentik server and worker | Accounts and single sign-on: one login that other apps can trust | 2026.5.3 |
 | PostgreSQL | Authentik's database | 16 |
+| [Backup sites](backup-sites.md) | Copies of the shop and the portfolio, for when home is down. Four containers | |
 | `newt` | The home end of the tunnel. It runs on **homeserver**, not here | 1.13.0 |
 
 Pangolin keeps its own data in one SQLite file, `config/db/db.sqlite`.
@@ -64,7 +65,8 @@ Traffic is encrypted between visitor and gateway, and again inside the tunnel. I
 | Address | App | Pangolin login first? | Sent to | Health check | Seen from outside |
 |---|---|---|---|---|---|
 | `photos` | Immich | No | homeserver:443 | On | Opens |
-| the shop's own domain | Crochet shop | No, public | homeserver:443 | On | Opens |
+| the shop's own domain | Crochet shop | No, public | homeserver:443, or its [cloud copy](backup-sites.md) when home is down | On | Opens |
+| the main domain itself | Portfolio | No, public | homeserver:443 and its [cloud copy](backup-sites.md) | On | Opens |
 | `home` | Home Assistant | No | homeserver:443 | On | Opens |
 | `cloud` | OpenCloud | No | homeserver:443 | On | Opens |
 | `ntfy` | Phone alerts | No, the app cannot pass one | homeserver:443 | On | Opens |
@@ -126,7 +128,7 @@ Pangolin has four users: three with the Admin role and one with Family. They are
 | Drive | 45 GB, 37% used |
 | System | Ubuntu 24.04.4, Docker 29.6.0 |
 | Log-in | SSH with a key. Passwords are turned off |
-| Folders | `~/docker/pangolin`, `~/docker/authentik` |
+| Folders | `~/docker/pangolin`, `~/docker/authentik`, `~/docker/portfolio`, `~/docker/yarnit-backup` |
 
 What it costs was not checked.
 
@@ -195,3 +197,4 @@ These steps have not been tested from start to finish.
 5. Start Pangolin first, because it creates the network Authentik joins. Run `docker compose up -d` in `~/docker/pangolin`, then in `~/docker/authentik`.
 6. With a backup, start only Authentik's database first and load `authentik.sql` into it.
 7. Without one, open Pangolin's panel, create the administrator, a site for homeserver and each address in the [table](#public-addresses). Put the new site's ID and secret in `newt` on homeserver.
+8. Set up the [backup sites](backup-sites.md#setting-it-up-again) again.

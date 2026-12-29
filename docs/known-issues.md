@@ -23,7 +23,7 @@ What is broken or risky, what you would notice, and what to do. State on 28 Dece
 
 ## Several apps have no backup
 
-**What you would notice.** Nothing, until a drive fails. OpenCloud files, Yarn stash, Home Assistant and most settings would be lost. The shop's backups are on the same drive as the shop.
+**What you would notice.** Nothing, until a drive fails. OpenCloud files, Yarn stash, Home Assistant and most settings would be lost. The shop's orders and customers are backed up only on the same drive as the shop. Its products and photos have an [hourly copy in the cloud](backup-sites.md).
 
 **What to do.** See the [coverage table and next steps](storage.md#what-is-covered).
 
@@ -47,7 +47,7 @@ What is broken or risky, what you would notice, and what to do. State on 28 Dece
 
 ## Home internet drops often
 
-**What you notice.** Public sites and alerts stop for minutes. There were 14 outages of about 6 minutes or more between 21 November and 28 December, and many shorter ones.
+**What you notice.** Alerts and most public addresses stop for minutes. Since 28 December the shop and the portfolio have [copies in the cloud](backup-sites.md) that take over. There were 14 outages of about 6 minutes or more between 21 November and 28 December, and many shorter ones.
 
 **Cause.** The line from the provider. During the drops the router answered normally while the internet did not (measured on 21 November).
 

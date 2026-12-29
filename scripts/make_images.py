@@ -123,7 +123,7 @@ def network_map(theme):
     b.append("<defs>" + "".join(f'<marker id="{k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="{c[k]}"/></marker>' for k in ("ink2", "gate", "homeserver", "hs2")) + "</defs>")
 
     box(40, 40, 230, 84); T(155, 76, "Visitors", 17, anchor="middle", weight=600); T(155, 100, "any browser, anywhere", 13, "ink2", "middle")
-    box(410, 28, 380, 108, "gate", sw=2); T(600, 62, "Gateway", 18, anchor="middle", weight=600); T(600, 86, "Pangolin  ·  Traefik  ·  Gerbil  ·  Authentik", 13.5, anchor="middle"); T(600, 112, "small Arm server in Oracle Cloud", 13, "ink2", "middle")
+    box(410, 28, 380, 108, "gate", sw=2); T(600, 62, "Gateway", 18, anchor="middle", weight=600); T(600, 86, "Pangolin  ·  Traefik  ·  Gerbil  ·  Authentik", 13.5, anchor="middle"); T(600, 112, "small Arm server in Oracle Cloud, with backup sites", 13, "ink2", "middle")
     box(930, 40, 230, 84); T(1045, 76, "Our own devices", 17, anchor="middle", weight=600); T(1045, 100, "phones and laptops, away", 13, "ink2", "middle")
     box(20, 214, 1160, 486, fill="home")
     T(44, 246, "HOME NETWORK", 13, "ink2", weight=600); T(166, 246, "192.168.0.0/24, no open ports on the router", 13, "ink2")
@@ -144,7 +144,7 @@ def network_map(theme):
             y += 42
     server(44, 510, "homeserver", "Storage, home apps, public sites, monitoring", "i3-6006U  ·  12 GB  ·  2 TB + 1 TB hard drives", "homeserver", [
         ("Apps", ["Immich", "OpenCloud", "Home Assistant", "Obsidian sync", "Paperless", "Yarn stash"]),
-        ("Sites", ["Crochet shop", "Supabase", "Slipstream"]),
+        ("Sites", ["Crochet shop", "Supabase", "Slipstream", "Portfolio"]),
         ("Network", ["Nginx Proxy Manager", "newt", "AdGuard Home"]),
         ("Watching", ["Grafana", "Prometheus", "Loki", "Alloy", "ntfy"]),
         ("Helpers", ["power-guard", "net-failover", "daily summary", "daily news"]),

@@ -38,6 +38,7 @@ What was done and when. Entries before November 2026 are worked out from file da
 | **26 Dec** | Media server built on homeserver2. Library moved to homeserver the same day |
 | **27 Dec** | Full photo backup to a USB drive. Film stutter traced to large copies |
 | 28 Dec | These guides written and published. Old addresses, logins and backup jobs tidied up |
+| **28 Dec** | Portfolio put online. [Backup sites](backup-sites.md) for it and the shop added in the cloud |
 
 ## Problems and how they were solved
 

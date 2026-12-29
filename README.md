@@ -20,7 +20,7 @@
   <a href="#documentation">Docs</a>
 </p>
 
-This is the setup behind our home: two laptops and one small server in the cloud. They keep our photos, files and notes, play our films, host two public websites and a Minecraft world, and run small AI models on a graphics card. When the power or the internet goes, they deal with it and send a message about it.
+This is the setup behind our home: two laptops and one small server in the cloud. They keep our photos, files and notes, play our films, host three public websites and a Minecraft world, and run small AI models on a graphics card. When the power or the internet goes, they deal with it and send a message about it.
 
 This repository has the configuration, the scripts I wrote for it, and guides detailed enough to rebuild it.
 
@@ -44,6 +44,7 @@ This repository has the configuration, the scripts I wrote for it, and guides de
 |:-:|---|---|---|
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/supabase.svg" width="28" alt=""> | **[Crochet shop](docs/services.md#crochet-shop)** | Next.js shop with a self-hosted Supabase database and an AI price helper | homeserver + GPU |
 | 🏎️ | **[Slipstream](docs/services.md#slipstream)** | Formula 1 data explorer | homeserver |
+| 🎨 | **[Portfolio](docs/services.md#portfolio)** | Photos and crochet work | homeserver |
 | <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/minecraft.svg" width="28" alt=""> | **[Minecraft](docs/minecraft.md)** | A 147-mod world for friends, run from a Discord panel. Resting since 24 December | homeserver2 |
 
 ### Under the hood
@@ -75,7 +76,7 @@ There are three ways in:
 
 - **At home**, go straight to the app by its address or its short name.
 - **Away, on our own devices**, Tailscale makes it feel like being at home.
-- **For everyone else**, the address leads to the gateway in the cloud. homeserver holds a tunnel open to it from the inside, so the router has no open ports and our home address stays private.
+- **For everyone else**, the address leads to the gateway in the cloud. homeserver holds a tunnel open to it from the inside, so the router has no open ports and our home address stays private. If home is offline, the gateway shows [its own copies](docs/backup-sites.md) of the shop and the portfolio.
 
 More in the [network guide](docs/network.md) and the [gateway guide](docs/gateway.md).
 
@@ -89,7 +90,7 @@ More in the [network guide](docs/network.md) and the [gateway guide](docs/gatewa
 | **Graphics** | none in use | RTX 3050, 4 GB | none |
 | **Storage** | 2 TB and 1 TB hard drives | 512 GB SSD | 45 GB |
 | **System** | Ubuntu 24.04 | Ubuntu 26.04 | Ubuntu 24.04 |
-| **Containers** | 43 | 19 | 6 |
+| **Containers** | 45 | 19 | 10 |
 
 Laptops make good home servers: they are small, and they come with a screen for emergencies and a built-in battery. [Full specifications and drive health](docs/hardware.md).
 
@@ -105,13 +106,14 @@ The apps are other people's excellent work. This is the part I had to build, and
 | 📰 | **[daily news](docs/automation.md#daily-news)** | Ten or so tech stories at 07:30, each cut to one sentence by a model running at home |
 | 🎮 | **[Discord panel](docs/minecraft.md#control-it-from-discord)** | Buttons for friends to see, start and stop the Minecraft server |
 | 📊 | **[dashboard builder](configs/homeserver/monitoring/build_dashboard.py)** | Writes the whole Grafana dashboard from one Python file |
+| 🛟 | **[backup sites](docs/backup-sites.md)** | Keeps copies of the shop and the portfolio in the cloud, and switches visitors to them when home is offline |
 | 💾 | **[photo backup](docs/storage.md#back-up-the-photos)** | Copies every photo and the database to a drive that lives in another place |
 
 ### A day on the servers
 
 | Time | What happens |
 |---|---|
-| All day | Measurements every 15 seconds. Pets tagged in new photos every hour. Minecraft saved every hour while someone plays |
+| All day | Measurements every 15 seconds. Pets tagged in new photos every hour. Minecraft saved every hour while someone plays. The shop and the portfolio copied to the cloud every hour |
 | 02:00 | Immich saves a copy of its database |
 | 03:30 | The shop's database and pictures are backed up |
 | 07:30 | News arrives on my phone |
@@ -141,7 +143,8 @@ Prometheus collects numbers from both laptops, Loki collects their logs, and Gra
 | What | Lives on | Backed up |
 |---|---|---|
 | Photos, 173 GB | homeserver, 1 TB drive | ✅ By hand to a USB drive kept elsewhere |
-| Shop database and pictures | homeserver, 2 TB drive | ⚠️ Every night, but to the same drive |
+| Shop orders and customers | homeserver, 2 TB drive | ⚠️ Every night, but to the same drive |
+| Shop products and photos, portfolio | homeserver, 2 TB drive | ✅ Every hour, to the cloud |
 | Minecraft world | homeserver2 | ⚠️ Every hour while played, to the same drive |
 | Films | homeserver, 2 TB drive | ➖ No, on purpose |
 | Files, notes, yarn, settings | homeserver, 2 TB drive | ❌ Not yet |
@@ -176,6 +179,7 @@ The longer version, with dates, is in the [build log](docs/history.md).
 | 📦 [Service catalogue](docs/services.md) | Every app: what it does, port, folder, version |
 | 🌐 [Network](docs/network.md) | Addresses, names, routes, ways in, what depends on what |
 | 🛡️ [Gateway](docs/gateway.md) | Pangolin, Traefik and Authentik in the cloud |
+| 🛟 [Backup sites](docs/backup-sites.md) | How the shop and portfolio stay up when home is down |
 | 💾 [Storage and backups](docs/storage.md) | Drives, folders, backing up and restoring |
 | 🤖 [Automation](docs/automation.md) | Power cuts, internet failover, daily messages |
 | 📊 [Monitoring](docs/monitoring.md) | Dashboard, logs, alerts |

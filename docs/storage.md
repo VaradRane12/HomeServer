@@ -31,6 +31,7 @@ Drive health is in [performance](performance.md#drives).
 | OpenCloud files and settings | `~/opencloud-data` | homeserver |
 | Shop database and uploaded files | `~/supabase/volumes` | homeserver |
 | Shop nightly backups | `~/backups/yarnit` | homeserver |
+| Portfolio pages and Instagram pictures | `~/portfolio/site`, `~/portfolio/insta` | homeserver |
 | Yarn stash | `~/docker/yarn-stash/data` | homeserver |
 | Obsidian notes | `/opt/couchdb_data` | homeserver |
 | Home Assistant | `~/homeassistant` | homeserver |
@@ -46,7 +47,9 @@ The film library reaches homeserver2 over the network. The [Jellyfin guide](medi
 |---|---|---|---|---|---|
 | Photos and Immich database | `backup.sh`, by hand | When you run it. Last: 27 Dec 2026 | USB drive, kept elsewhere | Yes | Yes |
 | Immich database | Immich itself | Nightly, 02:00 | Same drive as the photos | No | Only through the USB copy |
-| Shop database and files | `backup-db.sh` | Nightly, 03:30 | **Same drive as the shop** | **No** | **No** |
+| Shop products and photos | [`yarnit-backup/backup.sh`](backup-sites.md#what-is-copied) | Hourly | The gateway, in the cloud | Yes | Yes |
+| Portfolio pages | [`portfolio/backup.sh`](backup-sites.md#what-is-copied) | Hourly | The gateway, in the cloud | Yes | Yes |
+| Shop database and files, with orders and customers | `backup-db.sh` | Nightly, 03:30 | **Same drive as the shop** | **No** | **No** |
 | Minecraft world | `minecraft-backups` | Hourly while played | Same drive as the world | Not on homeserver | No |
 | Films | None, by choice | | Large, and not precious | No | No |
 | **OpenCloud files** | **None found** | | | **No** | **No** |

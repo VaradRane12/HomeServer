@@ -111,6 +111,7 @@ These values were read from the running configuration.
 | Logs kept | 90 days (2160 h) | `loki.yaml` |
 | Morning messages | News 07:30, summary 08:00 | The two Dockerfiles |
 | Shop backup | 03:30 daily, 14 days | crontab, `backup-db.sh` |
+| Copies for the [backup sites](backup-sites.md) | Portfolio at :20, shop at :40, every hour | crontab |
 | Minecraft backup | Hourly while someone is online, 7 days | Minecraft compose file |
 | Photo AI models leave the graphics card | After 300 s idle. The text search model always stays | Immich ML compose file |
 | Pet tagging | Every 3600 s, confidence 0.8 | Pet tagger compose file |
@@ -128,8 +129,10 @@ Paths are inside [`configs/`](../configs/README.md). These are the parts written
 | [`homeserver/monitoring/build_dashboard.py`](../configs/homeserver/monitoring/build_dashboard.py) | Generates the Grafana dashboard |
 | [`homeserver/immich-backup/backup.sh`](../configs/homeserver/immich-backup/backup.sh) | Copies photos to the USB drive |
 | [`homeserver/yarn_it/backup-db.sh`](../configs/homeserver/yarn_it/backup-db.sh) | Nightly shop backup |
+| [`homeserver/portfolio/backup.sh`](../configs/homeserver/portfolio/backup.sh) | Hourly copy of the portfolio to the cloud |
+| [`homeserver/yarnit-backup/`](../configs/homeserver/yarnit-backup/backup.sh) | Hourly copy of the shop, and the rules for taking over |
 | [`homeserver/host/`](../configs/homeserver/host/fix-photo-drive.sh) | One-off repair and Wi-Fi setup scripts |
 | [`homeserver2/media/library-retry.sh`](../configs/homeserver2/media/library-retry.sh) | Restarts Jellyfin when homeserver comes back |
 | [`homeserver2/minecraft/discord-bot/bot.py`](../configs/homeserver2/minecraft/discord-bot/bot.py) | The Discord control panel |
 
-The shop, Slipstream and Yarn stash have their own source folders. Only their compose files are copied here.
+The shop, Slipstream, Yarn stash and the portfolio have their own source folders. Only their compose files, and the portfolio's web server settings, are copied here.

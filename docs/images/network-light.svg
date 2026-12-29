@@ -8,7 +8,7 @@
 <rect x="410" y="28" width="380" height="108" rx="12" fill="#ffffff" stroke="#1a7f37" stroke-width="2"/>
 <text x="600.0" y="62.0" font-size="18" fill="#1f2328" text-anchor="middle" font-weight="600">Gateway</text>
 <text x="600.0" y="86.0" font-size="13.5" fill="#1f2328" text-anchor="middle" font-weight="400">Pangolin  ·  Traefik  ·  Gerbil  ·  Authentik</text>
-<text x="600.0" y="112.0" font-size="13" fill="#59636e" text-anchor="middle" font-weight="400">small Arm server in Oracle Cloud</text>
+<text x="600.0" y="112.0" font-size="13" fill="#59636e" text-anchor="middle" font-weight="400">small Arm server in Oracle Cloud, with backup sites</text>
 <rect x="930" y="40" width="230" height="84" rx="12" fill="#ffffff" stroke="#d1d9e0" stroke-width="1.5"/>
 <text x="1045.0" y="76.0" font-size="17" fill="#1f2328" text-anchor="middle" font-weight="600">Our own devices</text>
 <text x="1045.0" y="100.0" font-size="13" fill="#59636e" text-anchor="middle" font-weight="400">phones and laptops, away</text>
@@ -39,6 +39,8 @@
 <text x="288.8" y="459.0" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="400">Supabase</text>
 <rect x="334" y="442" width="83" height="25" rx="12.5" fill="#f6f8fa" stroke="#d1d9e0"/>
 <text x="375.5" y="459.0" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="400">Slipstream</text>
+<rect x="424" y="442" width="70" height="25" rx="12.5" fill="#f6f8fa" stroke="#d1d9e0"/>
+<text x="458.8" y="459.0" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="400">Portfolio</text>
 <text x="66.0" y="501.0" font-size="12" fill="#59636e" text-anchor="start" font-weight="600">Network</text>
 <rect x="148" y="484" width="144" height="25" rx="12.5" fill="#f6f8fa" stroke="#d1d9e0"/>
 <text x="219.8" y="501.0" font-size="12.5" fill="#1f2328" text-anchor="middle" font-weight="400">Nginx Proxy Manager</text>
